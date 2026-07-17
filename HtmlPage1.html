@@ -1,0 +1,287 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Love Merge Ultra X – بطاقة حب سينمائية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #ff9a9e 0%, #2b2d42 60%);
+    font-family: system-ui, sans-serif;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+    text-align: center;
+    text-shadow: 0 0 10px #ffb3c6;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  input[type="file"], select, button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    width: 160px;
+  }
+
+  .love-card {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 3 / 2;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    background: #111;
+  }
+
+  .bg-rose { background-image: url('https://i.imgur.com/8pQeY8M.jpeg'); background-size: cover; }
+  .bg-sunset { background-image: url('https://i.imgur.com/2qvYvZk.jpeg'); background-size: cover; }
+  .bg-clouds { background-image: url('https://i.imgur.com/4fX9m6V.jpeg'); background-size: cover; }
+
+  .heart-frame {
+    position: absolute;
+    inset: 0;
+    background: url('https://i.imgur.com/1Q9Z1Zy.png');
+    background-size: cover;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .photo {
+    position: absolute;
+    top: 50%;
+    width: 48%;
+    height: 75%;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    transform: translateY(-50%);
+  }
+
+  .photo.left { left: 2%; }
+  .photo.right { right: 2%; mix-blend-mode: screen; }
+
+  .soft-glow { filter: brightness(1.2) blur(2px) saturate(1.2); }
+  .pink-dream { filter: hue-rotate(-20deg) saturate(1.5) brightness(1.1); }
+  .warm-love { filter: sepia(0.4) saturate(1.4) brightness(1.15); }
+
+  .love-message {
+    position: absolute;
+    top: 5%;
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    font-family: 'Pacifico', cursive;
+    text-shadow: 0 0 12px #ffb3c6;
+  }
+
+  .glitter {
+    position: absolute;
+    font-size: 20px;
+    animation: glitterRain 4s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes glitterRain {
+    0% { transform: translateY(40px) scale(0.8); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-300px) scale(1.2); opacity: 0; }
+  }
+
+  .sticker {
+    position: absolute;
+    font-size: 32px;
+    animation: stickerAnim 3s ease-in-out infinite;
+  }
+
+  @keyframes stickerAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  .timeline {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 540px;
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .timeline span {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  /* 📱 تحسينات الهاتف */
+  @media (max-width: 480px) {
+    h2 { font-size: 22px; }
+    .love-message { font-size: 18px; }
+    .photo { height: 65%; }
+    .controls input, .controls select, .controls button {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h2>❤️ Love Merge Ultra X – بطاقة حب سينمائية</h2>
+
+<div class="controls">
+  <input type="file" id="img1" accept="image/*">
+  <input type="file" id="img2" accept="image/*">
+
+  <select id="bgSelect">
+    <option value="none">بدون خلفية</option>
+    <option value="bg-rose">Rose Garden</option>
+    <option value="bg-sunset">Sunset</option>
+    <option value="bg-clouds">Pink Clouds</option>
+  </select>
+
+  <select id="filterSelect">
+    <option value="none">بدون فلتر</option>
+    <option value="soft-glow">Soft Glow</option>
+    <option value="pink-dream">Pink Dream</option>
+    <option value="warm-love">Warm Love</option>
+  </select>
+
+  <button id="voiceBtn">🎤 رسالة حب بصوتك</button>
+  <button id="downloadBtn">📥 تحميل البطاقة</button>
+  <button id="exportVideoBtn">🎬 تحويل إلى فيديو MP4</button>
+</div>
+
+<div class="love-card" id="card">
+  <div class="heart-frame"></div>
+
+  <div class="love-message" id="loveMessage">❤️ Forever & Always ❤️</div>
+
+  <div class="photo left" id="photoLeft"></div>
+  <div class="photo right" id="photoRight"></div>
+</div>
+
+<div class="timeline">
+  <span>📌 Timeline:</span>
+  <span>• Glitter Rain: مستمر</span>
+  <span>• Stickers: نبض متكرر</span>
+  <span>• رسالة حب: ثابتة</span>
+  <span>• الصور: ثابتة</span>
+</div>
+
+<audio id="music" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b7f3e3c7e.mp3?filename=romantic-piano-ambient-100997.mp3" type="audio/mp3">
+</audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+  const img1 = document.getElementById("img1");
+  const img2 = document.getElementById("img2");
+
+  const photoLeft = document.getElementById("photoLeft");
+  const photoRight = document.getElementById("photoRight");
+
+  const filterSelect = document.getElementById("filterSelect");
+  const bgSelect = document.getElementById("bgSelect");
+
+  const card = document.getElementById("card");
+  const loveMessage = document.getElementById("loveMessage");
+
+    img1.addEventListener("change", () => {
+        const file = img1.files[0];
+    if (file) photoLeft.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
+    });
+
+    img2.addEventListener("change", () => {
+        const file = img2.files[0];
+    if (file) photoRight.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
+    });
+
+    bgSelect.addEventListener("change", () => {
+        card.className = "love-card";
+    const bg = bgSelect.value;
+    if (bg !== "none") card.classList.add(bg);
+    });
+
+    filterSelect.addEventListener("change", () => {
+        photoLeft.className = "photo left";
+    photoRight.className = "photo right";
+
+    const fx = filterSelect.value;
+    if (fx !== "none") {
+        photoLeft.classList.add(fx);
+        photoRight.classList.add(fx);
+    }
+    });
+
+    function spawnGlitter() {
+      const el = document.createElement("div");
+        el.className = "glitter";
+        el.style.left = Math.random() * card.clientWidth + "px";
+        el.style.bottom = "-50px";
+
+      const icons = ["✨", "💖", "🌸", "💘", "💕"];
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+
+        card.appendChild(el);
+
+        setTimeout(() => el.remove(), 4000);
+    }
+
+    setInterval(spawnGlitter, 300);
+
+  const stickers = ["💍", "💞", "💘", "🌹", "💑"];
+    stickers.forEach((s, i) => {
+        const el = document.createElement("div");
+    el.className = "sticker";
+    el.textContent = s;
+    el.style.left = (40 + i * 60) + "px";
+    el.style.top = "70%";
+    card.appendChild(el);
+    });
+
+    document.getElementById("voiceBtn").addEventListener("click", () => {
+        const msg = new SpeechSynthesisUtterance("أحبك من كل قلبي يا روحي");
+    msg.lang = "ar";
+    speechSynthesis.speak(msg);
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+        html2canvas(card).then(canvas => {
+            const link = document.createElement("a");
+    link.download = "love-card.png";
+    link.href = canvas.toDataURL();
+    link.click();
+    });
+    });
+
+    document.getElementById("exportVideoBtn").addEventListener("click", () => {
+        alert("سيتم إضافة نظام FFmpeg WASM في النسخة القادمة لتحويل البطاقة إلى فيديو MP4 ❤️");
+    });
+</script>
+
+</body>
+</html>

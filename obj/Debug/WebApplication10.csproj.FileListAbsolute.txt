@@ -1,0 +1,5 @@
+C:\Users\gaming center\Documents\Visual Studio 2012\Projects\WebApplication10\WebApplication10\bin\WebApplication10.dll
+C:\Users\gaming center\Documents\Visual Studio 2012\Projects\WebApplication10\WebApplication10\bin\WebApplication10.pdb
+C:\Users\gaming center\Documents\Visual Studio 2012\Projects\WebApplication10\WebApplication10\obj\Debug\WebApplication10.csprojResolveAssemblyReference.cache
+C:\Users\gaming center\Documents\Visual Studio 2012\Projects\WebApplication10\WebApplication10\obj\Debug\WebApplication10.dll
+C:\Users\gaming center\Documents\Visual Studio 2012\Projects\WebApplication10\WebApplication10\obj\Debug\WebApplication10.pdb
